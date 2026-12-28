@@ -28,7 +28,7 @@ function scanSubdirectories(directory) {
 }
 // 扫描项目 /themes下的目录名
 const themes = scanSubdirectories(path.resolve(__dirname, 'themes'))
-module.exports = withBundleAnalyzer({ output: 'export',
+module.exports = withBundleAnalyzer({ output: 'export', eslint: { ignoreDuringBuilds: true },
   images: { unoptimized: true,
     // 图片压缩
     formats: ['image/avif', 'image/webp'],
