@@ -28,8 +28,8 @@ function scanSubdirectories(directory) {
 }
 // 扫描项目 /themes下的目录名
 const themes = scanSubdirectories(path.resolve(__dirname, 'themes'))
-module.exports = withBundleAnalyzer({
-  images: {
+module.exports = withBundleAnalyzer({ output: 'export',
+  images: { unoptimized: true,
     // 图片压缩
     formats: ['image/avif', 'image/webp'],
     // 允许next/image加载的图片 域名
