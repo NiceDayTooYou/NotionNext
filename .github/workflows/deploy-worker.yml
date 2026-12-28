@@ -12,20 +12,16 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: 224a92b01e9e978c85080470a0a1c80e
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Patch notion-client UA
+      - name: Port notion fixes from main
         run: |
-          python3 - <<'PY'
-          import pathlib, re
-          ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-          repl=f"new NotionAPI({{ ofetchOptions: {{ headers: {{ 'User-Agent': '{ua}' }} }}, userAgent: '{ua}' }})"
-          for p in pathlib.Path('lib').rglob('*.js'):
-              s=p.read_text(); s2=re.sub(r'new NotionAPI\(\s*\)', repl, s)
-              if s2!=s:
-                  p.write_text(s2); print(p)
-          PY
-      - run: npm install --legacy-peer-deps notion-client@latest
+          git fetch origin main
+          git checkout origin/main -- lib/notion
+          git status --short
+      - run: npm install --legacy-peer-deps notion-client@7.10.0
       - run: npm run export
       - run: npx wrangler@latest deploy
