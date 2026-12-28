@@ -20,12 +20,12 @@ jobs:
           python3 - <<'PY'
           import pathlib, re
           ua="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-          for p in pathlib.Path('lib/notion').rglob('*.js'):
-              s=p.read_text()
-              s2=re.sub(r'new NotionAPI\(\s*\)', f"new NotionAPI({{ userAgent: '{ua}' }})", s)
+          repl=f"new NotionAPI({{ ofetchOptions: {{ headers: {{ 'User-Agent': '{ua}' }} }}, userAgent: '{ua}' }})"
+          for p in pathlib.Path('lib').rglob('*.js'):
+              s=p.read_text(); s2=re.sub(r'new NotionAPI\(\s*\)', repl, s)
               if s2!=s:
                   p.write_text(s2); print(p)
           PY
-      - run: npm install --legacy-peer-deps
+      - run: npm install --legacy-peer-deps notion-client@latest
       - run: npm run export
       - run: npx wrangler@latest deploy
