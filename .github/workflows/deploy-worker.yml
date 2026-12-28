@@ -22,6 +22,7 @@ jobs:
         run: |
           git fetch origin main
           git checkout origin/main -- lib/notion
-      - run: npm install --legacy-peer-deps notion-client@7.10.0
-      - run: npm run export
+      - run: npm install --legacy-peer-deps
+      - run: npm run build
+      - run: ls out/article/*.html
       - run: npx wrangler@latest deploy
