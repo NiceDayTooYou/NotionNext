@@ -68,8 +68,7 @@ export async function getStaticProps() {
     props: {
       meta,
       ...props
-    },
-    revalidate: parseInt(BLOG.NEXT_REVALIDATE_SECOND)
+    }
   }
 }
 

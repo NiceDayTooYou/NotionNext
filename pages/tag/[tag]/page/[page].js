@@ -37,8 +37,7 @@ export async function getStaticProps({ params: { tag, page } }) {
   props.page = page
   delete props.allPages
   return {
-    props,
-    revalidate: parseInt(BLOG.NEXT_REVALIDATE_SECOND)
+    props
   }
 }
 

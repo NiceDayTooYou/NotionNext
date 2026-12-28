@@ -54,8 +54,7 @@ export async function getStaticProps({ params: { category } }) {
   props = { ...props, category }
 
   return {
-    props,
-    revalidate: parseInt(BLOG.NEXT_REVALIDATE_SECOND)
+    props
   }
 }
 

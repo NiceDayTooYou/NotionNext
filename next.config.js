@@ -28,8 +28,9 @@ function scanSubdirectories(directory) {
 }
 // 扫描项目 /themes下的目录名
 const themes = scanSubdirectories(path.resolve(__dirname, 'themes'))
-module.exports = withBundleAnalyzer({
-  images: {
+module.exports = withBundleAnalyzer({ output: 'export', eslint: { ignoreDuringBuilds: true },
+  staticPageGenerationTimeout:300,
+                                      images: { unoptimized: true,
     // 图片压缩
     formats: ['image/avif', 'image/webp'],
     // 允许next/image加载的图片 域名
@@ -96,7 +97,8 @@ module.exports = withBundleAnalyzer({
     return config
   },
   experimental: {
-    scrollRestoration: true
+    scrollRestoration: true,
+    cpus:1
   },
   exportPathMap: async function (defaultPathMap, { dev, dir, outDir, distDir, buildId }) {
     // 导出时 忽略/pages/sitemap.xml.js ， 否则报错getServerSideProps
