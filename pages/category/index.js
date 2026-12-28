@@ -33,6 +33,6 @@ export async function getStaticProps() {
   const props = await getGlobalData({ from: 'category-index-props' })
   delete props.allPages
   return {
-    props,
+    props
   }
 }

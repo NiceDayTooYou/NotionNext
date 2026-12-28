@@ -68,7 +68,7 @@ export async function getStaticProps() {
     props: {
       meta,
       ...props
-    },
+    }
   }
 }
 

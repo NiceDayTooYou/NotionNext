@@ -147,7 +147,7 @@ export async function getStaticProps({ params: { prefix } }) {
 
   delete props.allPages
   return {
-    props,
+    props
   }
 }
 

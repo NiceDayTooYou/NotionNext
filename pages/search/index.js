@@ -57,7 +57,7 @@ export async function getStaticProps() {
   const { allPages } = props
   props.posts = allPages?.filter(page => page.type === 'Post' && page.status === 'Published')
   return {
-    props,
+    props
   }
 }
 

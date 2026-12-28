@@ -33,7 +33,7 @@ export async function getStaticProps() {
   const props = await getGlobalData({ from })
   delete props.allPages
   return {
-    props,
+    props
   }
 }
 

@@ -54,7 +54,7 @@ export async function getStaticProps({ params: { category } }) {
   props = { ...props, category }
 
   return {
-    props,
+    props
   }
 }
 

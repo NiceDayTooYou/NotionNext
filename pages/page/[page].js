@@ -63,7 +63,7 @@ export async function getStaticProps({ params: { page } }) {
 
   delete props.allPages
   return {
-    props,
+    props
   }
 }
 
