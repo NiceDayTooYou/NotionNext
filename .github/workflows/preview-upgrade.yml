@@ -25,21 +25,22 @@ jobs:
         run: |
           git fetch origin main
           git checkout origin/main -- lib/notion || true
-      - name: Upgrade framework dependencies
+      - name: Upgrade framework dependencies (yarn, like production)
         run: |
           npm pkg set version=4.0.15 'engines.node=>=22 <25'
-          npm install --legacy-peer-deps --ignore-scripts next@^14.2.35 react@18.3.1 react-dom@18.3.1 notion-client@7.10.0 react-notion-x@7.10.0 notion-utils@7.10.0 axios@^1.13.0 mongodb@^6.0.0 @notionhq/client@^2.2.15
-          npm audit --omit=dev || true
+          corepack enable
+          yarn add --ignore-scripts next@^14.2.35 react@18.3.1 react-dom@18.3.1 notion-client@7.10.0 react-notion-x@7.10.0 notion-utils@7.10.0 axios@^1.13.0 mongodb@^6.0.0 @notionhq/client@^2.2.15
+          yarn list --pattern 'next|react|notion-client' || true
       - name: Commit upgrade to preview branch
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add package.json package-lock.json lib/notion || true
-          git diff --cached --quiet || git commit -m 'chore: upgrade Next 14 / React 18.3 / notion-client 7.10 (preview)'
+          git add package.json yarn.lock lib/notion || true
+          git diff --cached --quiet || git commit -m 'chore: yarn upgrade Next 14 / notion-client 7.10 (preview)'
           git push origin HEAD:upgrade-framework-preview || true
       - name: Build static export (pulls Notion)
         run: |
-          npm run export
+          yarn export
           test -f out/index.html
           echo "HTML pages: $(find out -name '*.html' | wc -l)"
           grep -o '<title>[^<]*</title>' out/index.html | head -1 || true
