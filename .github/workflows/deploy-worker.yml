@@ -1,6 +1,8 @@
 name: Deploy Worker
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *"
   push:
     branches: ["20230809"]
 jobs:
@@ -13,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: "20230809"
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -21,7 +24,6 @@ jobs:
         run: |
           git fetch origin main
           git checkout origin/main -- lib/notion
-          git status --short
       - run: npm install --legacy-peer-deps notion-client@7.10.0
       - run: npm run export
-      - run: npx wrangler@latest deploy
+      - run: npx wrangler@latest pages deploy out --project-name=notionnext --branch=main --commit-dirty=true
