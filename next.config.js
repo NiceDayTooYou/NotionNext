@@ -29,7 +29,8 @@ function scanSubdirectories(directory) {
 // 扫描项目 /themes下的目录名
 const themes = scanSubdirectories(path.resolve(__dirname, 'themes'))
 module.exports = withBundleAnalyzer({ output: 'export', eslint: { ignoreDuringBuilds: true },
-  images: { unoptimized: true,
+  experimental:{cpus:1},
+                                      images: { unoptimized: true,
     // 图片压缩
     formats: ['image/avif', 'image/webp'],
     // 允许next/image加载的图片 域名
