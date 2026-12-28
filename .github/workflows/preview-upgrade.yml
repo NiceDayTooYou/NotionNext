@@ -27,15 +27,18 @@ jobs:
           git checkout origin/main -- lib/notion || true
       - name: Upgrade framework dependencies (yarn, like production)
         run: |
-          npm pkg set name=notionnext version=4.0.15 'engines.node=>=22 <25'
+          npm pkg set name=notionnext version=4.0.15 'engines.node=>=22 <25' 'scripts.export=next build'
           corepack enable
           yarn add --ignore-scripts next@^14.2.35 react@18.3.1 react-dom@18.3.1 notion-client@7.10.0 react-notion-x@7.10.0 notion-utils@7.10.0 axios@^1.13.0 mongodb@^6.0.0 @notionhq/client@^2.2.15
+          grep -q "output: 'export'" next.config.js || sed -i "s/withBundleAnalyzer({/withBundleAnalyzer({ output: 'export',/" next.config.js
+          grep -q 'unoptimized' next.config.js || sed -i 's/images: {/images: { unoptimized: true,/' next.config.js
+          head -20 next.config.js
       - name: Commit upgrade to preview branch
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add package.json yarn.lock lib/notion || true
-          git diff --cached --quiet || git commit -m 'chore: yarn upgrade Next 14 / notion-client 7.10 (preview)'
+          git add package.json yarn.lock lib/notion next.config.js || true
+          git diff --cached --quiet || git commit -m 'chore: Next 14 static export output (preview)'
           git push origin HEAD:upgrade-framework-preview || true
       - name: Build static export (pulls Notion)
         run: |
