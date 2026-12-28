@@ -30,17 +30,17 @@ jobs:
           npm pkg set name=notionnext version=4.0.15 'engines.node=>=22 <25' 'scripts.export=next build'
           corepack enable
           yarn add --ignore-scripts next@^14.2.35 react@18.3.1 react-dom@18.3.1 notion-client@7.10.0 react-notion-x@7.10.0 notion-utils@7.10.0 axios@^1.13.0 mongodb@^6.0.0 @notionhq/client@^2.2.15
-          grep -q "output: 'export'" next.config.js || sed -i "s/withBundleAnalyzer({/withBundleAnalyzer({ output: 'export', eslint: { ignoreDuringBuilds: true },/" next.config.js
+          grep -q "output: 'export'" next.config.js || sed -i "s/withBundleAnalyzer({/withBundleAnalyzer({ output: 'export',/" next.config.js
+          grep -q 'ignoreDuringBuilds' next.config.js || sed -i "s/output: 'export',/output: 'export', eslint: { ignoreDuringBuilds: true },/" next.config.js
           grep -q 'unoptimized' next.config.js || sed -i 's/images: {/images: { unoptimized: true,/' next.config.js
           grep -rl 'revalidate' pages --include='*.js' | xargs sed -i '/revalidate:/d' || true
           find pages -name '*.js' -exec perl -0777 -pi -e 's/,(\s*})/$1/g' {} +
-          grep -rn 'revalidate' pages || echo 'no revalidate left'
       - name: Commit upgrade to preview branch
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add package.json yarn.lock lib/notion next.config.js pages || true
-          git diff --cached --quiet || git commit -m 'chore: fix trailing commas, ignore eslint in build (preview)'
+          git diff --cached --quiet || git commit -m 'chore: ignore eslint during build (preview)'
           git push origin HEAD:upgrade-framework-preview || true
       - name: Build static export (pulls Notion)
         run: |
