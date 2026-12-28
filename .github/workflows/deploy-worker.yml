@@ -19,11 +19,12 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Port notion fixes from main
         run: |
           git fetch origin main
           git checkout origin/main -- lib/notion
-      - run: npm install --legacy-peer-deps notion-client@7.10.0
-      - run: npm run export
-      - run: npx wrangler@latest pages deploy out --project-name=notionnext --branch=main --commit-dirty=true
+      - run: npm install --legacy-peer-deps
+      - run: npm run build
+      - run: ls out/article/*.html
+      - run: npx wrangler@latest deploy
