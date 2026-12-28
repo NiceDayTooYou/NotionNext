@@ -2,7 +2,7 @@ name: Preview Upgrade
 on:
   push:
     branches: [upgrade-framework-preview]
-    paths: ['.github/workflows/preview-upgrade.yml','blog.config.js','pages/**']
+    paths: ['.github/workflows/preview-upgrade.yml','blog.config.js','pages/**','next.config.js']
   workflow_dispatch:
 permissions:
   contents: write
