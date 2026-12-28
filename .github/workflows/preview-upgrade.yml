@@ -1,0 +1,44 @@
+name: Preview Upgrade
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      NOTION_PAGE_ID: 0c9a5b6a58d34a1ba58b36ffae7f4f6e
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 224a92b01e9e978c85080470a0a1c80e
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upgrade-framework-preview
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Port Notion sync fixes from main
+        run: |
+          git fetch origin main
+          git checkout origin/main -- lib/notion || true
+      - name: Upgrade framework dependencies
+        run: |
+          npm pkg set version=4.0.15 'engines.node=>=22 <25'
+          npm install --legacy-peer-deps --ignore-scripts next@^14.2.35 react@18.3.1 react-dom@18.3.1 notion-client@^7.12.0 react-notion-x@^7.12.0 notion-utils@^7.12.0 axios@^1.13.0 mongodb@^6.0.0 @notionhq/client@^2.2.15
+          npm audit --omit=dev || true
+      - name: Build static export (pulls Notion)
+        run: |
+          npm run export
+          test -f out/index.html
+          echo "HTML pages: $(find out -name '*.html' | wc -l)"
+          grep -o '<title>[^<]*</title>' out/index.html | head -1 || true
+      - name: Commit upgrade to preview branch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add package.json package-lock.json lib/notion || true
+          git diff --cached --quiet || git commit -m 'chore: upgrade Next 14 / React 18.3 / notion-client 7 (preview)'
+          git push origin HEAD:upgrade-framework-preview || true
+      - name: Deploy preview worker
+        run: npx wrangler@latest deploy --name notionnext-preview
