@@ -1,5 +1,8 @@
 name: Preview Upgrade
 on:
+  push:
+    branches: [upgrade-framework-preview]
+    paths: ['.github/workflows/preview-upgrade.yml']
   workflow_dispatch:
 permissions:
   contents: write
