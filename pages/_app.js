@@ -1,5 +1,6 @@
 import '@/styles/animate.css' // @see https://animate.style/
 import '@/styles/globals.css'
+import '@/styles/heo-liquid-glass.css'
 import '@/styles/nprogress.css'
 import '@/styles/utility-patterns.css'
 
