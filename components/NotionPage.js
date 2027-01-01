@@ -49,10 +49,64 @@ const Tweet = ({ id }) => {
   return <TweetEmbed tweetId={id} />
 }
 
+const hideBrokenArticleImage = (img) => {
+  if (!img || img.dataset.brokenImage === 'true') {
+    return
+  }
+  img.dataset.brokenImage = 'true'
+  img.setAttribute('aria-hidden', 'true')
+  img.alt = ''
+
+  const bookmarkImage = img.closest('.notion-bookmark-image')
+  if (bookmarkImage) {
+    bookmarkImage.style.display = 'none'
+    return
+  }
+
+  const bookmarkIcon = img.closest('.notion-bookmark-link-icon, .notion-bookmark-icon')
+  if (bookmarkIcon) {
+    bookmarkIcon.style.display = 'none'
+    return
+  }
+
+  img.style.display = 'none'
+}
+
+const bindBrokenArticleImageHandling = (root) => {
+  if (!root) {
+    return () => {}
+  }
+
+  const handleError = (event) => {
+    const img = event.target
+    if (img && img.tagName === 'IMG') {
+      hideBrokenArticleImage(img)
+    }
+  }
+
+  root.addEventListener('error', handleError, true)
+
+  root.querySelectorAll('img').forEach((img) => {
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+      hideBrokenArticleImage(img)
+    }
+  })
+
+  return () => {
+    root.removeEventListener('error', handleError, true)
+  }
+}
+
 const NotionPage = ({ post, className }) => {
+  const articleRef = useRef(null)
+
   useEffect(() => {
     autoScrollToTarget()
   }, [])
+
+  useEffect(() => {
+    return bindBrokenArticleImageHandling(articleRef.current)
+  }, [post])
 
   const zoom = typeof window !== 'undefined' && mediumZoom({
     container: '.notion-viewport',
@@ -105,7 +159,7 @@ const NotionPage = ({ post, className }) => {
     return <>{post?.summary || ''}</>
   }
 
-  return <div id='notion-article' className={`mx-auto overflow-hidden ${className || ''}`}>
+  return <div id='notion-article' ref={articleRef} className={`mx-auto overflow-hidden ${className || ''}`}>
     <NotionRenderer
       recordMap={post.blockMap}
       mapPageUrl={mapPageUrl}

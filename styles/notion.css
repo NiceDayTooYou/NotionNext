@@ -883,6 +883,19 @@ code[class*='language-'] {
   position: absolute;
 }
 
+.notion-bookmark-image img[data-broken-image='true'],
+.notion-bookmark-link-icon img[data-broken-image='true'],
+.notion-bookmark-icon img[data-broken-image='true'],
+#notion-article img[data-broken-image='true'] {
+  display: none !important;
+}
+
+.notion-bookmark-image:has(img[data-broken-image='true']),
+.notion-bookmark-link-icon:has(img[data-broken-image='true']),
+.notion-bookmark-icon:has(img[data-broken-image='true']) {
+  display: none !important;
+}
+
 .notion-column .notion-bookmark-image {
   display: none;
 }
