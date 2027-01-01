@@ -42,10 +42,10 @@ export function InfoCard(props) {
             <div className='flex justify-between'>
                 <div className='flex space-x-3  hover:text-black dark:hover:text-black'>
                     {/* 两个社交按钮 */}
-                    <div className='bg-[#000000] p-2 rounded-full  transition-colors duration-200 dark:bg-[#000000] dark:hover:bg-white hover:bg-white'>
+                    <div className='bg-[#000000] text-white p-2 rounded-full  transition-colors duration-200 dark:bg-[#000000] dark:hover:bg-white hover:bg-white'>
                         <Link href='/about'><GlobeAlt className={'w-6 h-6'} /></Link>
                     </div>
-                    <div className='bg-[#000000] p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-[#000000] dark:hover:bg-white hover:bg-white'>
+                    <div className='bg-[#000000] text-white p-2 rounded-full w-10 items-center flex justify-center transition-colors duration-200 dark:bg-[#000000] dark:hover:bg-white hover:bg-white'>
                         <Link href={CONFIG.INFO_CARD_URL}><i className='fab fa-github text-xl' />
                         </Link>
                     </div>
@@ -68,7 +68,7 @@ function GreetingsWords() {
     setGreeting(greetings[randomIndex])
   }
 
-  return <div onClick={handleChangeGreeting} className=' select-none cursor-pointer py-1 px-2 bg-[#000000] hover:bg-[#ffffff]  hover:text-[#000000] dark:bg-[#000000] dark:hover:text-[#000000] dark:hover:bg-[#ffffff] text-sm rounded-lg  duration-200 transition-colors'>
+  return <div onClick={handleChangeGreeting} className=' select-none cursor-pointer py-1 px-2 bg-[#000000] text-white hover:bg-[#ffffff]  hover:text-[#000000] dark:bg-[#000000] dark:hover:text-[#000000] dark:hover:bg-[#ffffff] text-sm rounded-lg  duration-200 transition-colors'>
         {greeting}
     </div>
 }
@@ -79,7 +79,7 @@ function GreetingsWords() {
  */
 function MoreButton() {
   return <Link href='https://home.199681.xyz'>
-        <div className={'group bg-[#000000] dark:bg-[#000000] hover:bg-white dark:hover:bg-white hover:text-black dark:hover:text-black flex items-center transition-colors duration-200 py-2 px-3 rounded-full space-x-1'}>
+        <div className={'group bg-[#000000] text-white dark:bg-[#000000] hover:bg-white dark:hover:bg-white hover:text-black dark:hover:text-black flex items-center transition-colors duration-200 py-2 px-3 rounded-full space-x-1'}>
             <ArrowRightCircle className={'group-hover:stroke-black dark:group-hover:stroke-black w-6 h-6 transition-all duration-100'} />
             <div className='font-bold'>Discover</div>
         </div>

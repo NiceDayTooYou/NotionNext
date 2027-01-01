@@ -271,8 +271,28 @@
   color: var(--lg-text);
 }
 
-#theme-heo #category-bar .text-white {
+#theme-heo #category-bar .bg-\[\#000000\],
+#theme-heo #category-bar .bg-\[\#000000\] a,
+#theme-heo #category-bar .text-white,
+#theme-heo #category-bar .text-white a,
+.dark #theme-heo #category-bar .dark\:bg-\[\#1e1e1e\],
+.dark #theme-heo #category-bar .dark\:bg-\[\#1e1e1e\] a {
   color: #fff !important;
+}
+
+#theme-heo #sideRight .bg-\[\#000000\],
+#theme-heo #sideRight .bg-\[\#000000\] a,
+#theme-heo #sideRight .bg-\[\#000000\] i,
+#theme-heo #sideRight .bg-\[\#000000\] svg {
+  color: #fff !important;
+  stroke: #fff;
+}
+
+#theme-heo #sideRight .bg-\[\#000000\]:hover,
+#theme-heo #sideRight .bg-\[\#000000\]:hover a,
+#theme-heo #sideRight .bg-\[\#000000\]:hover i {
+  color: #000 !important;
+  stroke: #000;
 }
 
 #theme-heo #banners,
