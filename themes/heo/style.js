@@ -7,8 +7,12 @@
 const Style = () => {
   return <style jsx global>{`
     body {
-        background-color:  #EEECFC;
+        background-color:  #e8e4f8;
         overflow-x: hidden;
+    }
+
+    html.dark body {
+        background-color: #14131a;
     }
 
     // 公告栏中的字体固定白色

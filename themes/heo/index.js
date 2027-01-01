@@ -25,6 +25,7 @@ import Link from 'next/link'
 import CategoryBar from './components/CategoryBar'
 import { Transition } from '@headlessui/react'
 import { Style } from './style'
+import './liquid-glass.css'
 import { NoticeBar } from './components/NoticeBar'
 import { HashTag } from '@/components/HeroIcons'
 import LatestPostsGroup from './components/LatestPostsGroup'
@@ -48,6 +49,11 @@ const LayoutBase = props => {
             {/* SEO信息 */}
             <CommonHead meta={meta} />
             <Style />
+            <div className='lg-ambient' aria-hidden='true'>
+                <span />
+                <span />
+                <span />
+            </div>
 
             {/* 顶部嵌入 导航栏，首页放hero，文章页放文章详情 */}
             {headerSlot}
@@ -189,7 +195,7 @@ const LayoutArchive = (props) => {
   // 归档页顶部显示条，如果是默认归档则不显示。分类详情页显示分类列表，标签详情页显示当前标签
 
   return <LayoutBase {...props} slotRight={slotRight} headerSlot={headerSlot}>
-        <div className='p-5 rounded-xl border dark:border-gray-50 max-w-6xl w-full bg-white dark:bg-[#1a191d]'>
+            <div className='p-5 rounded-xl border dark:border-gray-50 max-w-6xl w-full bg-white dark:bg-[#1a191d] lg-glass-panel'>
             {/* 文章分类条 */}
             <CategoryBar {...props} border={false} />
 
@@ -230,7 +236,7 @@ const LayoutSlug = props => {
 
   return (
         <LayoutBase {...props} headerSlot={headerSlot} showCategory={false} showTag={false} slotRight={slotRight}>
-            <div className="w-full max-w-5xl lg:hover:shadow lg:border rounded-2xl lg:px-2 lg:py-4 bg-white dark:bg-[#1a191d] dark:border-gray-50 article">
+            <div className="w-full max-w-5xl lg:hover:shadow lg:border rounded-2xl lg:px-2 lg:py-4 bg-white dark:bg-[#1a191d] dark:border-gray-50 article lg-glass-panel">
 
                 {lock && <ArticleLock validPassword={validPassword} />}
 
@@ -299,6 +305,11 @@ const Layout404 = props => {
             {/* 网页SEO */}
             <CommonHead meta={meta} siteInfo={siteInfo} />
             <Style />
+            <div className='lg-ambient' aria-hidden='true'>
+                <span />
+                <span />
+                <span />
+            </div>
 
             {/* 顶部嵌入 导航栏，首页放hero，文章页放文章详情 */}
             <header>
